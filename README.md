@@ -134,20 +134,9 @@ dotnet user-secrets set "EmailOtp:HashKey" "a-long-random-secret"
 dotnet user-secrets set "AiService:BaseUrl" "http://localhost:8000"
 dotnet user-secrets set "AiService:ServiceKey" "local-development-secret"
 ```
-
 Other settings (CORS origins, Paymob, free hours, and price per hour) are in `appsettings.json`. In production, use environment variables with double underscores, for example `AiService__BaseUrl`. `BaseUrl` is the AI service host root only (no `/api/v1`).
 
-### 3. Create the database
-
-The repository has no migrations yet, so create the first one:
-
-```bash
-dotnet tool install --global dotnet-ef
-dotnet ef migrations add InitialCreate --output-dir Persistence/Migrations
-dotnet ef database update
-```
-
-### 4. Run
+### 3. Run
 
 ```bash
 dotnet run --launch-profile http
@@ -161,7 +150,7 @@ dotnet run --launch-profile http
 
 The API starts even if the AI service is offline. `/health/ai` will report it as unhealthy until it is up.
 
-### 5. Run the AI service
+### 4. Run the AI service
 
 Start the [Nomo-ai-service](https://github.com/NOMO-AI-2026/Nomo-ai-service) on port `8000` and make sure `AiService:ServiceKey` matches its `AI_SERVICE_API_KEY`.
 
